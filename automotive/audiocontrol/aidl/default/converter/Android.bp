@@ -23,7 +23,7 @@ package {
 
 cc_library {
     name: "android.hardware.audiocontrol.internal",
-    vendor: true,
+    vendor_available: true,
     srcs: [
         "src/CarAudioConfigurationXmlConverter.cpp",
         "src/CarAudioConfigurationUtils.cpp",
