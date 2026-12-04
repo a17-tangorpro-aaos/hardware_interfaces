@@ -21,9 +21,8 @@ package {
     default_applicable_licenses: ["hardware_interfaces_license"],
 }
 
-cc_library {
-    name: "android.hardware.audiocontrol.internal",
-    vendor_available: true,
+cc_defaults {
+    name: "android.hardware.audiocontrol.internal_defaults",
     srcs: [
         "src/CarAudioConfigurationXmlConverter.cpp",
         "src/CarAudioConfigurationUtils.cpp",
@@ -32,11 +31,8 @@ cc_library {
         "include",
     ],
     defaults: [
-        "latest_android_hardware_audio_common_ndk_static",
-        "latest_android_hardware_automotive_audiocontrol_ndk_shared",
         "car.audio.configuration.xsd.default",
         "car.fade.configuration.xsd.default",
-        "latest_android_media_audio_common_types_ndk_static",
     ],
     shared_libs: [
         "libbase",
@@ -48,15 +44,45 @@ cc_library {
         "libxml2",
         "libbinder_ndk",
         "libcutils",
-        "libaudio_aidl_conversion_common_ndk",
-    ],
-    static_libs: [
-        "libaudio_aidl_conversion_common_ndk_cpp",
     ],
     cflags: [
         "-DBACKEND_CPP_NDK",
     ],
     header_libs: [
         "libaudio_system_headers",
+    ],
+}
+
+cc_library {
+    name: "android.hardware.audiocontrol.internal",
+    vendor: true,
+    defaults: [
+        "android.hardware.audiocontrol.internal_defaults",
+        "latest_android_hardware_audio_common_ndk_static",
+        "latest_android_hardware_automotive_audiocontrol_ndk_shared",
+        "latest_android_media_audio_common_types_ndk_static",
+    ],
+    shared_libs: [
+        "libaudio_aidl_conversion_common_ndk",
+    ],
+    static_libs: [
+        "libaudio_aidl_conversion_common_ndk_cpp",
+    ],
+}
+
+cc_library {
+    name: "android.hardware.audiocontrol.internal_system",
+    system_ext_specific: true,
+    defaults: [
+        "android.hardware.audiocontrol.internal_defaults",
+        "system_android_hardware_audio_common_ndk_static",
+        "system_android_hardware_automotive_audiocontrol_ndk_shared",
+        "system_android_media_audio_common_types_ndk_static",
+    ],
+    shared_libs: [
+        "libaudio_aidl_conversion_common_ndk_system",
+    ],
+    static_libs: [
+        "libaudio_aidl_conversion_common_ndk_cpp_system",
     ],
 }

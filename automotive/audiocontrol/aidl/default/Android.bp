@@ -28,8 +28,8 @@ cc_binary {
     vintf_fragments: ["audiocontrol-default.xml"],
     system_ext_specific: true,
     defaults: [
-        "latest_android_hardware_audio_common_ndk_shared",
-        "latest_android_hardware_automotive_audiocontrol_ndk_shared",
+        "system_android_hardware_audio_common_ndk_shared",
+        "system_android_hardware_automotive_audiocontrol_ndk_shared",
         "powerpolicyclient_defaults",
         "car.audio.configuration.xsd.default",
         "car.fade.configuration.xsd.default",
@@ -42,8 +42,8 @@ cc_binary {
         "libbase",
         "libxml2",
         "libutils",
-        "android.hardware.audiocontrol.internal",
-        "libaudio_aidl_conversion_common_ndk",
+        "android.hardware.audiocontrol.internal_system",
+        "libaudio_aidl_conversion_common_ndk_system",
     ],
     srcs: [
         "AudioControl.cpp",
